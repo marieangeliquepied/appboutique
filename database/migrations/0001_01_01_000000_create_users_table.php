@@ -1,3 +1,4 @@
+-- Active: 1780156984967@@127.0.0.1@3306@appboutique
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -18,6 +19,7 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
+            $table->boolean('is_admin')->default(false);
             $table->timestamps();
         });
 
