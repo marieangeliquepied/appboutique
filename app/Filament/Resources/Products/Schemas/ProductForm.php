@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Products\Schemas;
 
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
@@ -20,7 +21,14 @@ class ProductForm
                     ->required(),
                 Textarea::make('description')
                     ->columnSpanFull(),
-                TextInput::make('picture'),
+                FileUpload::make('picture')
+                    ->label('Ajouter une photo')
+                    ->image()
+                    // ->disk('public')
+                    ->directory('products')
+                    // ->visibility('public')
+                    ->imageEditor()
+                    ->maxSize(2048),
                 TextInput::make('miniature'),
                 TextInput::make('price')
                     ->required()
