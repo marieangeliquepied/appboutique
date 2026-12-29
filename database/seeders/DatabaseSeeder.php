@@ -27,7 +27,6 @@ class DatabaseSeeder extends Seeder
             'name' => 'Admin User',
             'email' => 'admin@test.com',
             'password' => '12345678',
-            'role' => 'admin'
         ]);
     }
 }
